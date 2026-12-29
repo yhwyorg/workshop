@@ -1,6 +1,9 @@
 import type { Page } from '@playwright/test';
 import { beginStudy, draw, expect, forgiveFailedLoads, recordedApi, savedBible, test } from './fixtures';
 
+// WebKit can bypass recordedApi routes on controlled pages and silently use the live Bible API.
+test.use({ serviceWorkers: 'block' });
+
 /**
  * Opening a verse: tap its number to see where else Scripture speaks to it (its Old
  * Testament roots first, for a New Testament verse) and what the commentaries say on

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useOnline } from '../lib/offline';
 import { loadReference, MAX_REFERENCES, REFERENCES, type Loaded, type Reference } from '../lib/reference';
 
 /**
@@ -47,6 +48,7 @@ export function ReferenceText({ reference: r, book, bookName, chapter, close }: 
 }) {
   const [loaded, setLoaded] = useState<Loaded | { state: 'loading' }>({ state: 'loading' });
   const [attempt, setAttempt] = useState(0);
+  const online = useOnline();
   const place = `${bookName} ${chapter}`;
   const col = useRef<HTMLDivElement>(null);
 
@@ -57,13 +59,14 @@ export function ReferenceText({ reference: r, book, bookName, chapter, close }: 
   }, [book, chapter]);
 
   useEffect(() => {
+    if (!online) return;
     let live = true;
     setLoaded({ state: 'loading' });
     loadReference(r, book, chapter).then((l) => live && setLoaded(l));
     return () => {
       live = false;
     };
-  }, [r, book, chapter, attempt]);
+  }, [r, book, chapter, attempt, online]);
 
   const retry = <button type="button" className="quiet-link" onClick={() => setAttempt((a) => a + 1)}>Try again</button>;
 
@@ -74,7 +77,9 @@ export function ReferenceText({ reference: r, book, bookName, chapter, close }: 
         <button type="button" className="tb-icon ref-close" onClick={close} aria-label={`Close ${r.name}`} title="Close">×</button>
       </div>
       <p className="ref-place">{place}</p>
-      {loaded.state === 'loading' ? (
+      {!online ? (
+        <p className="quiet">{r.name} needs a connection. Your study is still available.</p>
+      ) : loaded.state === 'loading' ? (
         <p className="quiet">Opening {r.name}…</p>
       ) : loaded.state === 'not-covered' ? (
         // The source has no such chapter: an answer, not a failure, and never shown as one.

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useOnline } from '../lib/offline';
 import { BY_CODE } from '../lib/books';
 import { loadEntry, loadOriginal, written, type Entry, type OriginalChapter, type Word } from '../lib/original';
 import { loadReference, REFERENCES, type Loaded, type Reference } from '../lib/reference';
@@ -40,6 +41,7 @@ export default function VersePanel({ start, lengths, open, close }: {
   const [trail, setTrail] = useState<At[]>([start]);
   const at = trail.at(-1)!;
   const title = place(at);
+  const online = useOnline();
 
   useEffect(() => setTrail([start]), [start.book, start.chapter, start.verse]); // eslint-disable-line react-hooks/exhaustive-deps -- a new verse starts a new trail
 
@@ -69,11 +71,14 @@ export default function VersePanel({ start, lengths, open, close }: {
       </div>
       <div className="vp-body" key={title}>
         <Words passage={{ book: at.book, start: key(at.chapter, at.verse), end: key(at.chapter, at.verse) }} lengths={lengths} className="vp-verse" />
-        <Original at={at} last={lengths[at.book][at.chapter - 1]} />
+        {online ? <Original at={at} last={lengths[at.book][at.chapter - 1]} /> : (
+          <p className="quiet">{testamentOf(at.book) === 'old' ? 'Hebrew' : 'Greek'} needs a connection.</p>
+        )}
         <CrossReferences at={at} lengths={lengths} follow={follow} />
         <section className="vp-section" role="region" aria-label="From the commentaries">
           <h3 className="vp-h">From the commentaries</h3>
-          {commentaries.map((r) => <Note key={r.id} reference={r} at={at} />)}
+          {online ? commentaries.map((r) => <Note key={r.id} reference={r} at={at} />)
+            : <p className="quiet">Commentaries need a connection.</p>}
         </section>
       </div>
     </div>

@@ -1,5 +1,7 @@
 # Sermon Workshop — workshop.yhwh.rest
 
+[Development backlog](docs/backlog.md) · [Offline checks](e2e/offline.spec.ts)
+
 Soli Deo gloria. Made for Darrell W. Johnson.
 
 A quiet desk for working on a passage: the Bible open on one side, a yellow legal

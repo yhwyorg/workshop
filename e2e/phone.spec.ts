@@ -52,6 +52,8 @@ test.describe('the notes on a phone', () => {
 
   test('ink written on an iPad and brought over in a backup still shows', async ({ page }) => {
     await beginStudy(page, 'John', 15);
+    // Rendering precedes the debounced save. Reading immediately sometimes found a null store.
+    await expect.poll(async () => (await savedStudies(page)).length).toBe(1);
     await page.evaluate(() => {
       const store = JSON.parse(localStorage.getItem('workshop:store')!);
       store.pads[0].ink = { pad: { width: 460, strokes: [{ tool: 'pen', pts: [10, 200, 0.5, 200, 210, 0.5] }] } };
