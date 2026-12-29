@@ -1,6 +1,9 @@
 import type { Page } from '@playwright/test';
 import { beginStudy, compareWith, draw, expect, recordedApi, show, test } from './fixtures';
 
+// WebKit can bypass recordedApi routes on controlled pages and silently use the live Bible API.
+test.use({ serviceWorkers: 'block' });
+
 /**
  * Bible | references | notes. Opening a translation or a commentary adds a column
  * beside the Bible; the notes never leave the screen (they used to give up their place

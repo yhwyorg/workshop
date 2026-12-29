@@ -1,5 +1,8 @@
 import { beginStudy, compareWith, expect, forgiveFailedLoads, recordedApi, show, test, typeNotes } from './fixtures';
 
+// WebKit can bypass recordedApi routes on controlled pages and silently use the live Bible API.
+test.use({ serviceWorkers: 'block' });
+
 /**
  * The reference pane: another translation or a commentary beside the Bible. The API
  * is replaced by recorded responses (see recordedApi in fixtures.ts).

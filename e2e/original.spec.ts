@@ -1,6 +1,9 @@
 import type { Page } from '@playwright/test';
 import { beginStudy, expect, recordedApi, test } from './fixtures';
 
+// WebKit can bypass recordedApi routes on controlled pages and silently use the live Bible API.
+test.use({ serviceWorkers: 'block' });
+
 /**
  * A verse in its original language: the Greek or Hebrew words in order, each with a
  * gloss, and opened, its dictionary entry and grammar. Served from this site (SBLGNT,

@@ -8,7 +8,7 @@ Work in order within each section. IDs stay stable if priorities change. Verify 
 
 | ID | State | Feature | Acceptance check | Size |
 | --- | --- | --- | --- | --- |
-| W01 | In review | Reliable offline reading and recovery | Disconnect, reopen a study, check ink and notes, follow a cross-reference, read an unopened book, edit and restore a backup. Detect and repair incomplete downloads. | M |
+| W01 | [PR #34](https://github.com/yhwyorg/workshop/pull/34) | Reliable offline reading and recovery | Disconnect, reopen a study, check ink and notes, follow a cross-reference, read an unopened book, edit and restore a backup. Detect and repair incomplete downloads. | M |
 | W02 | Next | Passage and Scripture search | Enter a reference above the book list on a phone, or find an exact phrase across the World English Bible offline. Open a result and return without losing the search. | M |
 | W03 | Queued | Verse explorer | Jump straight to languages, references or commentary. Keep Scripture and notes visible on wide screens and preserve the return path on phones. | M |
 | W04 | Queued | Gathered research | Keep a passage, definition or permitted excerpt from W03 with its source. Reorder, reopen and export it with the study. | M |
@@ -34,6 +34,7 @@ Work in order within each section. IDs stay stable if priorities change. Verify 
 - [x] Follow an offline cross-reference. Clearly identify research that needs a connection.
 - [x] Simulate missing cached data, retry while connected, and reopen without changing studies.
 - [x] Export and restore a backup offline in a second prepared browser with no studies.
-- [ ] Check the production deployment in a fresh browser. Record physical iPad checks separately from WebKit emulation.
+
+After each deployment, check the live site in a fresh browser. Record physical iPad checks separately from WebKit emulation.
 
 Follow-up candidates include optional original-language downloads and an inventory of sources available for a particular sermon. The offline copy contains public reading material. A separate backup file protects the pastor's work.
