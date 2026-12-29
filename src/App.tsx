@@ -10,6 +10,7 @@ import { AUTO, BUILT_IN, DARK, DEFAULT, LIGHT } from './skins';
 import About from './views/About';
 import Advent from './views/Advent';
 import Contents from './views/Contents';
+import Offline from './views/Offline';
 import Paper from './views/Paper';
 import Studies from './views/Studies';
 import StudyView from './views/StudyView';
@@ -374,6 +375,7 @@ function Menu({ current, store, restore, lengths, redLetter, setRedLetter, close
           Words of Jesus in red
         </button>
         <hr />
+        <Offline />
         <button type="button" onClick={saveEverything}>Save my Bible and all my studies</button>
         <p className="menu-note">{lastSaved(backedUp)} It keeps your marks, margin notes and studies in one file. Keep it somewhere safe.</p>
         <button type="button" onClick={() => file.current?.click()}>Open a saved copy…</button>

@@ -23,6 +23,16 @@ export default function About() {
         begun on your laptop is not on your iPad, and clearing this site’s data in the browser deletes your studies. Use{' '}
         <strong>Save a copy</strong> in the menu to keep one you can open anywhere.
       </p>
+      <h2>Reading offline</h2>
+      <p>
+        Open the workshop while connected and check the menu for <strong>Ready offline</strong> before leaving.
+        This browser keeps the World English Bible, its layout and cross-references alongside the reader.
+        Greek, Hebrew, comparison translations and commentaries need a connection.
+      </p>
+      <p>
+        Browsers can remove site data when space runs low. Keep a separate file with <strong>Save my Bible and all my studies</strong>.
+        You can use <strong>Open a saved copy</strong> offline on a device where the workshop is already available.
+      </p>
       <h2>Paper</h2>
       <p>
         Paper styles are plain descriptions of colors, checked before use. They cannot contain code or load anything

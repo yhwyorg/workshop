@@ -60,7 +60,7 @@ local_resource(
 local_resource(
     'build',
     cmd='npx vite build',
-    deps=['src', 'public', 'index.html', 'vite.config.ts'],
+    deps=['src', 'public', 'index.html', 'vite.config.ts', 'scripts/build-offline.ts', 'scripts/offline-worker.js'],
     resource_deps=['deps'],
     labels=['run'],
 )
